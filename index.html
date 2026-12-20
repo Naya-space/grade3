@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Learning Experience · Grade 3</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#35465f;background:#dce8fb}
+#naya-grade3{position:relative;isolation:isolate;min-height:100vh;background:#dce8fb}
+#naya-grade3:before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(225,237,255,.12),rgba(235,220,250,.14)),url("photo-01.webp") center/cover no-repeat}
+a{color:#536eae}
+.hero{position:relative;min-height:340px;margin:12px auto 18px;width:calc(100% - 20px);max-width:1280px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,rgba(46,74,114,.06),rgba(36,64,80,.22)),url("photo-02.webp") center 54%/cover;box-shadow:0 14px 36px rgba(76,89,142,.16);display:flex;align-items:center;justify-content:center;text-align:center;padding:34px 20px}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,255,255,.48),transparent 62%)}
+.hero-inner{position:relative;max-width:780px}
+.kicker,.eyebrow{font-size:11px;letter-spacing:.17em;text-transform:uppercase;font-weight:800;color:#6976a7}
+.hero h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,72px);line-height:1;margin:12px 0;color:#344c6e;text-shadow:0 2px 0 rgba(255,255,255,.5)}
+.hero h1 em{color:#7b6ba6;font-weight:500}
+.hero p{font-size:16px;line-height:1.65;max-width:620px;margin:12px auto 0;color:#455d78}
+.hero-stamp{display:inline-block;margin-top:16px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid #fff;font-size:12px;font-weight:700;color:#6475a2}
+.chapter-nav{position:sticky;top:6px;z-index:20;width:calc(100% - 20px);max-width:1280px;margin:0 auto 16px;padding:8px 10px;border-radius:16px;background:rgba(255,255,255,.94);box-shadow:0 6px 20px rgba(79,89,137,.12);display:flex;gap:8px;overflow-x:auto;white-space:nowrap}
+.chapter-nav a{text-decoration:none;color:#56668b;font-size:11px;font-weight:800;letter-spacing:.04em;padding:8px 12px;border-radius:999px;background:rgba(226,231,250,.7)}
+.chapter-nav a:hover{background:#fff}
+.story{width:calc(100% - 20px);max-width:1280px;margin:0 auto 18px;padding:clamp(16px,2.6vw,30px);border-radius:24px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 30px rgba(91,91,144,.09);scroll-margin-top:70px}
+.story-head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(240px,.95fr);gap:20px;align-items:end;margin-bottom:14px}
+.section-kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7a75a9;font-weight:850}
+.story h2{font-family:Georgia,serif;font-size:clamp(28px,3.8vw,46px);line-height:1.04;margin:8px 0 0;color:#344d70;font-weight:500}
+.story h2 em{color:#8b79b2;font-weight:500}
+.story-head p{font-size:14px;line-height:1.7;color:#5d6c83;margin:0}
+.story-copy{font-size:15px;line-height:1.75;color:#53627a;margin:0 0 14px}
+
+/* ---- Photo gallery: justified rows, no empty gaps, no rotation (rotation blurs images) ---- */
+.gallery{--h:360px;display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 16px}
+.gallery:after{content:"";flex-grow:1000000}
+.photo{margin:0;padding:5px;background:#fff;border-radius:14px;box-shadow:0 5px 16px rgba(67,77,118,.10);flex:calc(var(--ar)*100) 1 calc(var(--ar)*var(--h));min-width:0}
+.photo.featured,.photo.teaching-lead{flex-basis:calc(var(--ar)*var(--h)*1.28)}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:var(--ar);object-fit:cover;border-radius:10px;background:#eef1fa;cursor:zoom-in;image-rendering:auto}
+.photo figcaption{padding:6px 4px 2px;font-size:11.5px;line-height:1.4;color:#69758b}
+.gallery .subchapter{flex:0 0 100%}
+.interlude{margin:16px auto;padding:18px 22px;max-width:820px;text-align:center;border-radius:20px;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(239,230,255,.9));border:1px solid #fff;box-shadow:0 6px 18px rgba(97,86,146,.08)}
+.interlude small{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#8b7bad;font-weight:800;margin-bottom:7px}
+.interlude strong{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,30px);line-height:1.2;color:#4d5f85;font-weight:500}
+.interlude p{margin:8px 0 0;font-size:13px;line-height:1.6;color:#73809a}
+.subchapter{margin:20px 0 6px;padding-top:14px;border-top:1px solid rgba(105,116,160,.20)}
+.subchapter h3{font-family:Georgia,serif;font-size:25px;color:#4c5f85;margin:0 0 6px;font-weight:500}
+.subchapter p{font-size:13px;line-height:1.65;color:#69758b;margin:0 0 8px}
+
+/* ---- Videos: swipeable slider, full 1080p sources ---- */
+.reel-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 0 8px}
+.reel-bar span{font-size:10px;letter-spacing:.14em;font-weight:800;color:#817ca9}
+.reel-buttons{display:flex;gap:8px}
+.reel-arrow{border:1px solid rgba(130,120,180,.3);background:#fff;color:#59678d;border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer;line-height:1}
+.reel-arrow:hover{background:#eef0fb}
+.video-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 14px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.video-track::-webkit-scrollbar{height:8px}
+.video-track::-webkit-scrollbar-thumb{background:rgba(130,120,180,.35);border-radius:99px}
+.video-card{flex:0 0 300px;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;padding:10px;border-radius:20px;background:rgba(245,242,255,.95);border:1px solid #fff}
+.video-card.wide{flex-basis:560px}
+.video-frame{border-radius:12px;overflow:hidden;background:#111827;line-height:0}
+.video-frame video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#111827}
+.video-card.wide .video-frame video{aspect-ratio:16/9}
+.video-copy{padding:0 4px 4px}
+.video-copy h3{font-family:Georgia,serif;font-size:20px;line-height:1.2;font-weight:500;color:#4d5e82;margin:4px 0 5px}
+.video-copy p{font-size:12.5px;line-height:1.55;color:#68758c;margin:0}
+
+.slide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 4px;align-items:stretch}
+.slide-card{padding:12px;border-radius:18px;background:rgba(255,255,255,.88);border:1px solid #fff}
+.slide-card h3{font-family:Georgia,serif;font-size:22px;font-weight:500;color:#4c5f85;margin:5px 0 8px}
+.slide-card p{font-size:12.5px;line-height:1.55;color:#68758c;margin:0 0 8px}
+.slide-card iframe{width:100%;height:500px;border:0;border-radius:12px;background:#f4f0ff}
+.slide-link{display:inline-block;margin-top:9px;padding:9px 13px;border-radius:999px;background:#e8e4f8;color:#5d6091;text-decoration:none;font-size:11px;font-weight:800}
+.note-card{margin:18px auto 0;max-width:780px;text-align:center;font-family:Georgia,serif;font-size:clamp(22px,2.8vw,32px);line-height:1.3;color:#59698c}
+.note-card small{display:block;margin-top:10px;font:800 10px/1.4 Inter,Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#8a82ae}
+.closing{width:calc(100% - 20px);max-width:1280px;margin:0 auto 20px;padding:34px 24px;text-align:center;border-radius:24px;background:rgba(255,255,255,.8);border:1px solid #fff}
+.closing h2{font-family:Georgia,serif;font-size:clamp(32px,4.4vw,54px);font-weight:500;color:#405779;margin:8px 0}
+.closing p{max-width:720px;margin:0 auto;color:#62718a;font-size:14px;line-height:1.75}
+.footer-note{text-align:center;font-size:11px;color:#65718d;padding:0 15px 22px}
+
+/* ---- Lightbox ---- */
+#lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(15,20,35,.92);padding:16px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+
+@media(max-width:820px){
+ .gallery{--h:230px;gap:8px}
+ .story-head{grid-template-columns:1fr;gap:10px}
+ .video-card{flex-basis:76vw}
+ .video-card.wide{flex-basis:88vw}
+ .reel-bar span{display:none}
+ .slide-grid{grid-template-columns:1fr}
+ .slide-card iframe{height:390px}
+}
+</style>
+</head>
+<body><main id="naya-grade3">
+<header class="hero"><div class="hero-inner">
+<div class="kicker">A LITTLE VISUAL DIARY · 2026/2027</div>
+<h1>Learning Experience<br/><em>Grade 3</em></h1>
+<p>Everything about them is a BIG DEAL. A collection of little moments, shared discoveries, classroom stories, and the ways they keep teaching me, too.</p>
+<div class="hero-stamp">A teacher, a learner, &amp; a work in progress</div>
+</div></header>
+<nav class="chapter-nav">
+<a href="#beginning">THE BEGINNING</a><a href="#classroom">LITTLE MOMENTS</a><a href="#teaching">TEACHING</a><a href="#projects">PROJECTS</a><a href="#beyond">BEYOND CLASS</a><a href="#diagnostic">DIAGNOSTIC</a><a href="#slc">SLC</a>
+<a href="#moving-moments">MOVING MOMENTS</a></nav><section class="story" id="moving-moments"><div class="story-head"><div><div class="section-kicker">MOVING MOMENTS · A LITTLE VIDEO DIARY</div><h2>Little moments,<br/><em>in motion.</em></h2></div><p>Some moments are best remembered in motion — the preparation, the conversations, the shared discoveries, and the small classroom stories in between.</p></div><div class="reel-bar"><span>SWIPE OR USE THE ARROWS</span><div class="reel-buttons"><button aria-label="Previous" class="reel-arrow prev" type="button">&#8592;</button><button aria-label="Next" class="reel-arrow next" type="button">&#8594;</button></div></div><div class="video-track" id="videoTrack"><div class="video-card">
+<div class="video-frame"><video controls playsinline preload="none" poster="poster-01.jpg" src="video-01.mp4"></video></div>
+<div class="video-copy"><span class="eyebrow">MOVING MOMENT</span><h3>Being there during SLC preparations</h3><p>A personal glimpse of accompanying the children as they prepared their classroom and presentations.</p></div>
+</div><div class="video-card">
+<div class="video-frame"><video controls playsinline preload="none" poster="poster-02.jpg" src="video-02.mp4"></video></div>
+<div class="video-copy"><span class="eyebrow">MOVING MOMENT</span><h3>The classroom, just before sharing</h3><p>Another moment from the preparation atmosphere ahead of Student-Led Conference.</p></div>
+</div><div class="video-card">
+<div class="video-frame"><video controls playsinline preload="none" poster="poster-03.jpg" src="video-03.mp4"></video></div>
+<div class="video-copy"><span class="eyebrow">MOVING MOMENT</span><h3>Preparing for the Maulid competition</h3><p>A glimpse of the preparation process.</p></div>
+</div><div class="video-card">
+<div class="video-frame"><video controls playsinline preload="none" poster="poster-04.jpg" src="video-04.mp4"></video></div>
+<div class="video-copy"><span class="eyebrow">MOVING MOMENT</span><h3>Taking the mic at the Class Conference</h3><p>A moving glimpse of the Class Conference, where I served as MC and helped guide the conversation between school and parents.</p></div>
+</div><div class="video-card wide">
+<div class="video-frame"><video controls playsinline preload="none" poster="poster-05.jpg" src="video-05.mp4"></video></div>
+<div class="video-copy"><span class="eyebrow">MOVING MOMENT</span><h3>Project 2 in motion</h3><p>A glimpse of the children’s learning during the Taking Care of Life Around Us project.</p></div>
+</div><div class="video-card">
+<div class="video-frame"><video controls playsinline preload="none" poster="poster-06.jpg" src="video-06.mp4"></video></div>
+<div class="video-copy"><span class="eyebrow">MOVING MOMENT</span><h3>Journey Weeks: reflecting together</h3><p>A moment from the children’s review of religious habits during Journey Weeks.</p></div>
+</div><div class="video-card">
+<div class="video-frame"><video controls playsinline preload="none" poster="poster-07.jpg" src="video-07.mp4"></video></div>
+<div class="video-copy"><span class="eyebrow">MOVING MOMENT</span><h3>A little moment with Askara</h3><p>A personal classroom moment with Askara — a small glimpse of the relationships built in everyday teaching.</p></div>
+</div></div></section>
+<section class="story" id="beginning">
+<div class="story-head"><div><div class="section-kicker">01 · The beginning</div><h2>A journey we begin<br/><em>together.</em></h2></div><p>Before the classroom journey began, we first came together with the parents. I had the opportunity to be the Master of Ceremonies (MC) for the Grade 3 Class Conference.</p></div>
+<p class="story-copy">As teachers introduced the learning experiences, routines, and expectations for Grade 3, parents had space to ask questions and share their thoughts. It was a reminder that every child’s story continues beyond the classroom — and that getting to know the people who know them best is also part of getting to know the children.</p>
+<div class="gallery"><figure class="photo featured" style="--ar:1.3333">
+<img alt="Grade 3 Class Conference — guiding the session as its MC." loading="lazy" src="photo-03.webp" decoding="async"/>
+<figcaption>Grade 3 Class Conference — guiding the session as its MC.</figcaption>
+</figure><figure class="photo" style="--ar:1.7778">
+<img alt="The Class Conference gathering." loading="lazy" src="photo-04.webp" decoding="async"/>
+<figcaption>The Class Conference gathering.</figcaption>
+</figure><figure class="photo" style="--ar:1.3333">
+<img alt="Parents sharing questions during the conversation." loading="lazy" src="photo-05.webp" decoding="async"/>
+<figcaption>Parents sharing questions during the conversation.</figcaption>
+</figure></div>
+
+<div class="interlude"><small>A shared beginning</small><strong>Before meeting the little learners, I got to meet the people who know them best.</strong><p>Supporting a child’s growth is a journey we take together.</p></div>
+</section>
+<section class="story" id="classroom">
+<div class="story-head"><div><div class="section-kicker">02 · In the classroom</div><h2>Everything about them<br/><em>is a BIG DEAL!</em></h2></div><p>The little things are never just little things: a question, a reaction, a story, a game, or a moment when someone needs a little encouragement.</p></div>
+<p class="story-copy">I am learning that my presence matters in ways I may not always notice. Sometimes it is simply listening, joining their ideas, or making room for something spontaneous. I thought I was the one doing the teaching — but they keep teaching me how to pay attention, too.</p>
+<div class="gallery"><figure class="photo featured" style="--ar:1.3333">
+<img alt="A small-group moment in the classroom." loading="lazy" src="photo-06.webp" decoding="async"/>
+<figcaption>A small-group moment in the classroom.</figcaption>
+</figure><figure class="photo" style="--ar:0.5625">
+<img alt="Making replacement chess pieces together — one of those spontaneous ideas that became a memory." loading="lazy" src="photo-07.webp" decoding="async"/>
+<figcaption>Making replacement chess pieces together — one of those spontaneous ideas that became a memory.</figcaption>
+</figure><figure class="photo" style="--ar:0.5625">
+<img alt="Learning and playing side by side." loading="lazy" src="photo-08.webp" decoding="async"/>
+<figcaption>Learning and playing side by side.</figcaption>
+</figure><figure class="photo" style="--ar:0.75">
+<img alt="A shared classroom moment." loading="lazy" src="photo-09.webp" decoding="async"/>
+<figcaption>A shared classroom moment.</figcaption>
+</figure><figure class="photo" style="--ar:0.5625">
+<img alt="A little moment of making and learning together." loading="lazy" src="photo-10.webp" decoding="async"/>
+<figcaption>A little moment of making and learning together.</figcaption>
+</figure><figure class="photo" style="--ar:0.75">
+<img alt="A glimpse of our everyday classroom life." loading="lazy" src="photo-11.webp" decoding="async"/>
+<figcaption>A glimpse of our everyday classroom life.</figcaption>
+</figure><figure class="photo" style="--ar:0.5625">
+<img alt="Morning Meeting." loading="lazy" src="photo-12.webp" decoding="async"/>
+<figcaption>Morning Meeting.</figcaption>
+</figure><figure class="photo" style="--ar:0.5625">
+<img alt="Morning Meeting." loading="lazy" src="photo-13.webp" decoding="async"/>
+<figcaption>Morning Meeting.</figcaption>
+</figure></div>
+<div class="interlude"><small>A moment I want to remember</small><strong>The missing chess pieces were not going to replace themselves — so we made new ones together. ♟</strong><p>Sometimes the smallest classroom ideas become the stories we remember most.</p></div>
+
+<div class="subchapter"><h3>Starting the day, together.</h3><p>Morning Meeting — making space to gather, connect, and begin the day as a class.</p></div>
+</section>
+<section class="story" id="teaching">
+<div class="story-head"><div><div class="section-kicker">03 · Moments of teaching</div><h2>Little lessons,<br/><em>lasting meaning.</em></h2></div><p>These are glimpses of Islamic Studies lessons I taught — moments when ideas, values, and everyday life met inside the classroom.</p></div>
+<div class="gallery teaching-gallery"><figure class="photo teaching-lead" style="--ar:1.3333">
+<img alt="Learning to follow the Prophet’s example in maintaining good relationships with family." loading="lazy" src="photo-14.webp" decoding="async"/>
+<figcaption>Learning to follow the Prophet’s example in maintaining good relationships with family.</figcaption>
+</figure><figure class="photo featured" style="--ar:0.75">
+<img alt="Islamic Studies in the classroom." loading="lazy" src="photo-15.webp" decoding="async"/>
+<figcaption>Islamic Studies in the classroom.</figcaption>
+</figure><figure class="photo" style="--ar:1.7778">
+<img alt="Exploring Asmaul Husna: Al-‘Alim." loading="lazy" src="photo-16.webp" decoding="async"/>
+<figcaption>Exploring Asmaul Husna: Al-‘Alim.</figcaption>
+</figure><figure class="photo" style="--ar:1.7778">
+<img alt="A moment from our Islamic Studies lesson." loading="lazy" src="photo-17.webp" decoding="async"/>
+<figcaption>A moment from our Islamic Studies lesson.</figcaption>
+</figure></div>
+<div class="interlude"><small>From lesson plans to real life</small><strong>Every question deserves a moment. Every value deserves a chance to be lived.</strong><p>Teaching is not only about what I prepare; it is also about what children take with them.</p></div>
+<div class="slide-grid">
+<div class="slide-card"><div class="eyebrow">CANVA · ISLAMIC STUDIES</div><h3>Meneladani Rasulullah</h3><p>Menjaga hubungan baik dengan keluarga — a lesson about following the Prophet’s example in nurturing family relationships.</p><iframe allowfullscreen="" loading="lazy" src="https://www.canva.com/design/DAHXYONmaM4/3ai_-eL-W6AKdglwIv8sQg/view?embed" title="Meneladani Rasulullah – Menjaga Hubungan Baik dengan Keluarga"></iframe><a class="slide-link" href="https://www.canva.com/design/DAHXYONmaM4/3ai_-eL-W6AKdglwIv8sQg/view" rel="noopener" target="_blank">OPEN CANVA SLIDES ↗</a></div>
+<div class="slide-card"><div class="eyebrow">CANVA · PJJ MOMENT</div><h3>Al-Mu’izz</h3><p>A lesson prepared for PJJ during the volcanic eruption period — keeping learning connected even when we could not meet in the usual way.</p><iframe allowfullscreen="" loading="lazy" src="https://www.canva.com/design/DAHUmJtEbPc/YF4Sgr2jj-vTFnd-8ifkpQ/view?embed" title="Al-Mu'izz – PJJ"></iframe><a class="slide-link" href="https://www.canva.com/design/DAHUmJtEbPc/YF4Sgr2jj-vTFnd-8ifkpQ/view" rel="noopener" target="_blank">OPEN CANVA SLIDES ↗</a></div>
+</div>
+</section>
+<section class="story" id="projects">
+<div class="story-head"><div><div class="section-kicker">04 · Learning beyond the classroom</div><h2>Curiosity takes<br/><em>us places.</em></h2></div><p>From Meet the Expert to project visits and showcases, I accompanied the children as they explored ideas through people, places, and hands-on experiences.</p></div>
+<p class="story-copy">I was the PIC for the first Meet the Expert session, My Amazing Body Machine. I also joined the other Meet the Expert sessions and the project visits, learning alongside the children as each inquiry unfolded.</p>
+<div class="subchapter"><h3>Project 1 · My Amazing Body Machine</h3><p>Meeting an expert, visiting the University of Indonesia, and bringing the inquiry into the children’s final project.</p></div>
+<div class="gallery"><figure class="photo featured" style="--ar:1.7778">
+<img alt="Project 1 — My Amazing Body Machine." loading="lazy" src="photo-18.webp" decoding="async"/>
+<figcaption>Project 1 — My Amazing Body Machine.</figcaption>
+</figure><figure class="photo" style="--ar:1.3333">
+<img alt="Project 1 — My Amazing Body Machine." loading="lazy" src="photo-19.webp" decoding="async"/>
+<figcaption>Project 1 — My Amazing Body Machine.</figcaption>
+</figure><figure class="photo" style="--ar:1.3333">
+<img alt="Project 1 — My Amazing Body Machine." loading="lazy" src="photo-20.webp" decoding="async"/>
+<figcaption>Project 1 — My Amazing Body Machine.</figcaption>
+</figure><figure class="photo" style="--ar:1.3333">
+<img alt="Meet the Expert — My Amazing Body Machine. I was the PIC for this first project MTE." loading="lazy" src="photo-21.webp" decoding="async"/>
+<figcaption>Meet the Expert — My Amazing Body Machine. I was the PIC for this first project MTE.</figcaption>
+</figure><figure class="photo" style="--ar:0.75">
+<img alt="Project 1 — visit to the University of Indonesia." loading="lazy" src="photo-22.webp" decoding="async"/>
+<figcaption>Project 1 — visit to the University of Indonesia.</figcaption>
+</figure><figure class="photo" style="--ar:1.7778">
+<img alt="Project 1 — final project." loading="lazy" src="photo-23.webp" decoding="async"/>
+<figcaption>Project 1 — final project.</figcaption>
+</figure></div>
+<div class="subchapter"><h3>Project 2 · Taking Care of Life Around Us</h3><p>Exploring care and living things through the Meet the Expert session and our field trip to Cimory.</p></div>
+<div class="gallery"><figure class="photo featured" style="--ar:1.3333">
+<img alt="Project 2 — learning beyond the classroom." loading="lazy" src="photo-24.webp" decoding="async"/>
+<figcaption>Project 2 — learning beyond the classroom.</figcaption>
+</figure><figure class="photo" style="--ar:0.75">
+<img alt="Project 2 — Taking Care of Life Around Us." loading="lazy" src="photo-25.webp" decoding="async"/>
+<figcaption>Project 2 — Taking Care of Life Around Us.</figcaption>
+</figure><figure class="photo" style="--ar:1.7778">
+<img alt="Project 2 — Taking Care of Life Around Us." loading="lazy" src="photo-26.webp" decoding="async"/>
+<figcaption>Project 2 — Taking Care of Life Around Us.</figcaption>
+</figure><figure class="photo" style="--ar:1.7778">
+<img alt="Meet the Expert — Taking Care of Life Around Us." loading="lazy" src="photo-27.webp" decoding="async"/>
+<figcaption>Meet the Expert — Taking Care of Life Around Us.</figcaption>
+</figure><figure class="photo" style="--ar:1.3333">
+<img alt="Project 2 — field trip to Cimory." loading="lazy" src="photo-28.webp" decoding="async"/>
+<figcaption>Project 2 — field trip to Cimory.</figcaption>
+</figure><figure class="photo" style="--ar:0.5625">
+<img alt="Project 2 — a moment at Cimory." loading="lazy" src="photo-29.webp" decoding="async"/>
+<figcaption>Project 2 — a moment at Cimory.</figcaption>
+</figure></div>
+
+<div class="subchapter"><h3>Project 3 · Healthy Food, Healthy Life</h3><p>Learning through food, hands-on experiences, fun cooking, and sharing the children’s final work.</p></div>
+<div class="gallery"><figure class="photo featured" style="--ar:0.75">
+<img alt="Meet the Expert — Healthy Food, Healthy Life." loading="lazy" src="photo-30.webp" decoding="async"/>
+<figcaption>Meet the Expert — Healthy Food, Healthy Life.</figcaption>
+</figure><figure class="photo" style="--ar:0.5625">
+<img alt="Meet the Expert — Healthy Food, Healthy Life." loading="lazy" src="photo-31.webp" decoding="async"/>
+<figcaption>Meet the Expert — Healthy Food, Healthy Life.</figcaption>
+</figure><figure class="photo" style="--ar:1.3333">
+<img alt="Project 3 — learning through fun cooking." loading="lazy" src="photo-32.webp" decoding="async"/>
+<figcaption>Project 3 — learning through fun cooking.</figcaption>
+</figure><figure class="photo" style="--ar:1.328">
+<img alt="Project 3 — fun cooking." loading="lazy" src="photo-33.webp" decoding="async"/>
+<figcaption>Project 3 — fun cooking.</figcaption>
+</figure><figure class="photo" style="--ar:1.328">
+<img alt="Project 3 — fun cooking." loading="lazy" src="photo-34.webp" decoding="async"/>
+<figcaption>Project 3 — fun cooking.</figcaption>
+</figure><figure class="photo" style="--ar:0.75">
+<img alt="Project 3 — Healthy Food, Healthy Life." loading="lazy" src="photo-35.webp" decoding="async"/>
+<figcaption>Project 3 — Healthy Food, Healthy Life.</figcaption>
+</figure><figure class="photo" style="--ar:1.3333">
+<img alt="Project 3 — final project." loading="lazy" src="photo-36.webp" decoding="async"/>
+<figcaption>Project 3 — final project.</figcaption>
+</figure><figure class="photo" style="--ar:0.75">
+<img alt="Project 3 — project showcase." loading="lazy" src="photo-37.webp" decoding="async"/>
+<figcaption>Project 3 — project showcase.</figcaption>
+</figure></div>
+<div class="interlude"><small>What I keep learning</small><strong>Look how much they discover when we make room for curiosity.</strong><p>And somehow, I get to discover alongside them.</p></div>
+</section>
+<section class="story" id="beyond">
+<div class="story-head"><div><div class="section-kicker">05 · Being part of the journey</div><h2>Outside the classroom,<br/><em>still learning together.</em></h2></div><p>Some learning moments happen in the spaces between lessons — during Journey Weeks, Fun Trekking, team preparations, and shared school experiences.</p></div>
+<div class="gallery"><figure class="photo featured" style="--ar:1.0">
+<img alt="A glimpse of Journey Weeks." loading="lazy" src="photo-38.webp" decoding="async"/>
+<figcaption>A glimpse of Journey Weeks.</figcaption>
+</figure><figure class="photo" style="--ar:0.75">
+<img alt="The Journey Weeks schedule." loading="lazy" src="photo-39.webp" decoding="async"/>
+<figcaption>The Journey Weeks schedule.</figcaption>
+</figure><figure class="photo" style="--ar:1.3333">
+<img alt="A moment with the White Desert class." loading="lazy" src="photo-40.webp" decoding="async"/>
+<figcaption>A moment with the White Desert class.</figcaption>
+</figure><figure class="photo" style="--ar:1.7778">
+<img alt="The team meeting before Fun Trekking." loading="lazy" src="photo-41.webp" decoding="async"/>
+<figcaption>The team meeting before Fun Trekking.</figcaption>
+</figure><figure class="photo" style="--ar:0.5625">
+<img alt="A moment from the Fun Trekking day." loading="lazy" src="photo-42.webp" decoding="async"/>
+<figcaption>A moment from the Fun Trekking day.</figcaption>
+</figure><figure class="photo" style="--ar:0.75">
+<img alt="A shared moment during Fun Trekking." loading="lazy" src="photo-43.webp" decoding="async"/>
+<figcaption>A shared moment during Fun Trekking.</figcaption>
+</figure><figure class="photo" style="--ar:1.3289">
+<img alt="Joining the Fun Trekking consumption team." loading="lazy" src="photo-44.webp" decoding="async"/>
+<figcaption>Joining the Fun Trekking consumption team.</figcaption>
+</figure><figure class="photo featured" style="--ar:0.75">
+<img alt="Walking and exploring together." loading="lazy" src="photo-45.webp" decoding="async"/>
+<figcaption>Walking and exploring together.</figcaption>
+</figure><figure class="photo featured" style="--ar:0.5625">
+<img alt="A moment along the trekking route." loading="lazy" src="photo-46.webp" decoding="async"/>
+<figcaption>A moment along the trekking route.</figcaption>
+</figure><div class="subchapter yala-visit"><h3>A visit to Grade 1 Yala’s project showcase</h3><p>We were invited to visit and celebrate the Grade 1 Yala children’s project showcase — a chance to appreciate another class’s learning journey.</p></div><figure class="photo" style="--ar:0.75">
+<img alt="Visiting the Grade 1 Yala showcase." loading="lazy" src="photo-47.webp" decoding="async"/>
+<figcaption>Visiting the Grade 1 Yala showcase.</figcaption>
+</figure><figure class="photo" style="--ar:1.3333">
+<img alt="Celebrating the Grade 1 Yala showcase." loading="lazy" src="photo-48.webp" decoding="async"/>
+<figcaption>Celebrating the Grade 1 Yala showcase.</figcaption>
+</figure></div>
+
+
+<div class="interlude"><small>A little reminder</small><strong>They notice more than we think. They remember more than we realise.</strong><p>And I want to remember these ordinary, extraordinary moments, too.</p></div>
+</section>
+<section class="story" id="diagnostic">
+<div class="story-head"><div><div class="section-kicker">06 · Noticing each learner</div><h2>Every learner,<br/><em>a different starting point.</em></h2></div><p>The end-of-semester diagnostic assessment gave space to notice where each child was in their learning journey.</p></div>
+<div class="gallery"><figure class="photo featured" style="--ar:0.5625">
+<img alt="Diagnostic assessment documentation." loading="lazy" src="photo-49.webp" decoding="async"/>
+<figcaption>Diagnostic assessment documentation.</figcaption>
+</figure><figure class="photo" style="--ar:0.75">
+<img alt="A moment from the end-of-semester diagnostic assessment." loading="lazy" src="photo-50.webp" decoding="async"/>
+<figcaption>A moment from the end-of-semester diagnostic assessment.</figcaption>
+</figure><figure class="photo" style="--ar:0.75">
+<img alt="Observing learners’ starting points." loading="lazy" src="photo-51.webp" decoding="async"/>
+<figcaption>Observing learners’ starting points.</figcaption>
+</figure></div>
+<div class="note-card">“Noticing where a child is matters just as much as knowing where we hope they will go.”<small>A note to myself · Grade 3</small></div>
+</section>
+<section class="story" id="slc">
+<div class="story-head"><div><div class="section-kicker">07 · The final chapter</div><h2>Their voices,<br/><em>their growth.</em></h2></div><p>Student-Led Conference was a chance for the children to share their learning. I accompanied the preparations and was there as the classroom came together for the event.</p></div>
+<p class="story-copy">The preparation videos are especially close to my heart because they capture the classroom atmosphere and my small part in helping the children get ready. Before they stood up to share, there were many little moments of practice, encouragement, and getting things in place.</p>
+<div class="gallery"><figure class="photo featured" style="--ar:0.75">
+<img alt="Preparing the classroom for Student-Led Conference." loading="lazy" src="photo-52.webp" decoding="async"/>
+<figcaption>Preparing the classroom for Student-Led Conference.</figcaption>
+</figure><figure class="photo" style="--ar:1.7778">
+<img alt="A moment with the children during the SLC period." loading="lazy" src="photo-53.webp" decoding="async"/>
+<figcaption>A moment with the children during the SLC period.</figcaption>
+</figure><figure class="photo" style="--ar:0.75">
+<img alt="A learner sharing their work." loading="lazy" src="photo-54.webp" decoding="async"/>
+<figcaption>A learner sharing their work.</figcaption>
+</figure><figure class="photo" style="--ar:0.75">
+<img alt="Supporting the children as they prepare to present." loading="lazy" src="photo-55.webp" decoding="async"/>
+<figcaption>Supporting the children as they prepare to present.</figcaption>
+</figure><figure class="photo" style="--ar:0.75">
+<img alt="A glimpse of the children’s learning and preparation." loading="lazy" src="photo-56.webp" decoding="async"/>
+<figcaption>A glimpse of the children’s learning and preparation.</figcaption>
+</figure></div>
+
+
+<div class="interlude"><small>And somehow, they became my teachers, too.</small><strong>Their little stories are never just little stories.</strong><p>Thank you, Grade 3, for letting me be part of your growing-up stories.</p></div>
+</section>
+<footer class="closing"><div class="kicker">A NOTE FROM MY TEACHING JOURNEY</div><h2>More than being there.</h2><p>I am still learning what it means to be a teacher — to notice, to listen, to encourage, and to grow alongside the children. These moments remind me that teaching is not only what I give; it is also what I receive from them.</p></footer>
+<div class="footer-note">Nailul Inayah · Learning Experience · Grade 3 · 2026/2027</div>
+</main><div id="lb"><img alt=""></div><script>
+(function(){var lb=document.getElementById('lb'),im=lb.querySelector('img');
+document.querySelectorAll('.photo img').forEach(function(i){i.addEventListener('click',function(){im.src=i.currentSrc||i.src;im.alt=i.alt;lb.classList.add('on')})});
+lb.addEventListener('click',function(){lb.classList.remove('on')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
+var t=document.getElementById('videoTrack');
+if(t){var step=function(){var c=t.querySelector('.video-card');return c?c.getBoundingClientRect().width+14:300};
+var p=document.querySelector('.reel-arrow.prev'),n=document.querySelector('.reel-arrow.next');
+if(p)p.addEventListener('click',function(){t.scrollBy({left:-step(),behavior:'smooth'})});
+if(n)n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smooth'})});
+var vs=t.querySelectorAll('video');vs.forEach(function(v){v.addEventListener('play',function(){vs.forEach(function(o){if(o!==v)o.pause()})})});}
+})();
+</script></body></html>
